@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubermetes-with-azure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubermetes-with-azure
+  template:
+    metadata:
+      labels:
+        app: kubermetes-with-azure
+    spec:
+      containers:
+      - name: kubermetes-with-azure
+        image: 342763/kubermetes_with_azure
+        ports:
+        - containerPort: 80
